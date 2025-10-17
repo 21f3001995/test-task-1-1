@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Total</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        #total-sales { font-size: 24px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Total Sales</h1>
+    <div id="total-sales">$0</div>
+    <script>
+        // Sample data from the CSV
+        const csvData = `product,sales\nA,100\nB,200`;
+
+        function calculateTotalSales(data) {
+            const rows = data.split('\n').slice(1);
+            let total = 0;
+            rows.forEach(row => {
+                const cols = row.split(',');
+                if (cols[1]) {
+                    total += parseFloat(cols[1]);
+                }
+            });
+            return total;
+        }
+
+        const totalSales = calculateTotalSales(csvData);
+        document.getElementById('total-sales').innerText = `$${totalSales}`;
+    </script>
+</body>
+</html>
