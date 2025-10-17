@@ -1,12 +1,11 @@
 fetch('data.csv')
     .then(response => response.text())
     .then(data => {
-        const rows = data.split('\n');
+        const rows = data.split('\n').slice(1);
         const tableBody = document.querySelector('#product-sales tbody');
-        rows.forEach((row, index) => {
-            if (index === 0) return; // Skip header row
+        rows.forEach(row => {
             const cols = row.split(',');
-            if (cols.length === 2) {
+            if (cols.length > 1) {
                 const tr = document.createElement('tr');
                 const tdProduct = document.createElement('td');
                 const tdSales = document.createElement('td');
@@ -18,4 +17,4 @@ fetch('data.csv')
             }
         });
     })
-    .catch(error => console.error('Error fetching data:', error));
+    .catch(error => console.error('Error loading the CSV file:', error));
